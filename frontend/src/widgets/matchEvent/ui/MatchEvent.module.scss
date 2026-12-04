@@ -1,0 +1,264 @@
+.matchEvent {
+    display: grid;
+    grid-template-columns: 1fr 332px;
+    column-gap: 27px;
+    margin-top: 36px;
+}
+
+.matchTimeline, .bestPlayers {
+    background-color: #FFFFFF;
+    box-shadow: 0px 0px 4px 0px #00000040;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.titleGroup {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.titleIcon {
+    width: 20px;
+    height: 20px;
+
+    & .path {
+        stroke: $fc-primary;
+    }
+}
+
+.title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: $fw-bold;
+    color: $fc-primary;
+}
+
+.timelineContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 17px;
+    position: relative;
+}
+
+.timelineStatusText {
+    font-size: 16px;
+    font-weight: $fw-regular;
+    color: #4E4F5E;
+}
+
+.half {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.halfTitle {
+    font-size: 16px;
+    font-weight: $fw-regular;
+    color: #4E4F5E;
+}
+
+.eventRow {
+    display: grid;
+    grid-template-columns: 1fr 60px 1fr;
+    align-items: center;
+    width: 100%;
+}
+
+.eventSide {
+    display: flex;
+    align-items: center;
+
+    &.left {
+        justify-content: flex-end;
+    }
+    &.right {
+        justify-content: flex-start;
+    }
+}
+
+.left {
+    & .eventCard {
+        justify-content: flex-end;
+        position: relative;
+
+        &::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -20px;
+            width: 20px;
+            height: 2px;
+            background-color: #D7DFF5;
+            z-index: 1;
+        }
+    }
+
+    & .eventInfo {
+        justify-content: flex-end;
+        text-align: right;
+    }
+}
+
+.right {
+    & .eventCard {
+        justify-content: flex-start;
+        position: relative;
+
+        &::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -20px;
+            width: 20px;
+            height: 2px;
+            background-color: #D7DFF5;
+            z-index: 1;
+        }
+    }
+
+    & .eventInfo {
+        justify-content: flex-start;
+        text-align: left;
+    }
+}
+
+.eventCenter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    height: 100%;
+}
+
+.timeBadge {
+    background: #D7DFF5;
+    border-radius: 50%;
+    padding: 7px 6px;
+    font-size: 18px;
+    color: #3E3E3E;
+    z-index: 2;
+    margin: auto 0;
+}
+
+.cardLine {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #D7DFF5;
+    z-index: 1;
+}
+
+.eventCard {
+    display: flex;
+    align-items: center;
+    border: 1px solid #D7DFF5;
+    border-radius: 7px;
+    padding: 10px 18px;
+    gap: 24px;
+    background-color: #F8F8FD;
+    width: 100%;
+    max-width: 390px;
+}
+
+.eventInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.eventIcon {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.playerName {
+    font-size: 16px;
+    font-weight: $fw-medium;
+    color: $fc-primary;
+}
+
+.desc {
+    font-size: 14px;
+    font-weight: $fw-regular;
+    color: #585980;
+}
+
+.scoreBadge {
+    margin-left: auto;
+    border: 1px solid #D7DFF5;
+    background-color: #F8F8FD;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 6px 18px;
+    border-radius: 7px;
+}
+
+.halfDivider {
+    width: 100%;
+    height: 3px;
+    border-radius: 4px;
+    background-color: #D7DFF5;
+}
+
+.eventRow:not(:first-of-type)::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    background-color: #D7DFF5;
+    z-index: 1;
+}
+
+.playersList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 41px;
+    margin-top: 42px;
+}
+
+.bestPlayerCard {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.avatar {
+    width: 100px;
+    height: 100px;
+    background-color: #D9D9D9;
+    border-radius: 50%;
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.name {
+    font-size: 17px;
+    font-weight: $fw-medium;
+    color: $fc-primary;
+}
+
+.team {
+    font-size: 16px;
+    font-weight: $fw-regular;
+    color: #585980;
+}

@@ -5,4 +5,5 @@ export interface MatchCardByTournamentsProps {
     location: string;
     team1: string;
     team2: string;
+    onClick: () => void;
 }

@@ -1,6 +1,10 @@
 import styles from './MatchesByDates.module.scss'
 import SectionHeaderCards from "@shared/ui/sectionHeaderCards"
 import MatchCardByDates from "@entities/matchCardByDates"
+import { useNavigate } from 'react-router-dom';
+import { 
+    MATCH_ROUTE
+} from "@shared/const/router-path";
 
 import CalendarIcon from "@shared/assets/icons/calendar.svg?react";
 
@@ -26,6 +30,11 @@ const matchesData = [
 ];
 
 const MatchesByDates = () => {
+    const navigate = useNavigate();
+    const handleClick = (id: number) => {
+        navigate(`${MATCH_ROUTE.path}/${id}/${MATCH_ROUTE.children.EVENT}`);
+    }
+
     return (
         <div className={styles.matchesByDates}>
             {matchesData.map((day, index) => (
@@ -33,7 +42,7 @@ const MatchesByDates = () => {
                     <SectionHeaderCards icon={<CalendarIcon />} title={day.date} />
                     <div className={styles.grid}>
                         {day.matches.map((match) => (
-                            <MatchCardByDates key={match.id} {...match} />
+                            <MatchCardByDates key={match.id} {...match} onClick={() => handleClick(match.id)} />
                         ))}
                     </div>
                 </div>
