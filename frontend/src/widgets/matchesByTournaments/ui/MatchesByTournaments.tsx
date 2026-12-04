@@ -1,6 +1,10 @@
 import styles from './MatchesByTournaments.module.scss'
 import SectionHeaderCards from "@shared/ui/sectionHeaderCards"
 import MatchCardByTournaments from "@entities/matchCardByTournaments"
+import { useNavigate } from 'react-router-dom';
+import { 
+    MATCH_ROUTE
+} from "@shared/const/router-path";
 
 import CalendarIcon from "@shared/assets/icons/calendar.svg?react";
 
@@ -92,6 +96,11 @@ export const matchesByTournamentsData = [
 ];
 
 const MatchesByTournaments = () => {
+    const navigate = useNavigate();
+    const handleClick = (id: number) => {
+        navigate(`${MATCH_ROUTE.path}/${id}/${MATCH_ROUTE.children.EVENT}`);
+    }
+
     return (
         <div className={styles.matchesByTournaments}>
             {matchesByTournamentsData.map((league, index) => (
@@ -99,7 +108,7 @@ const MatchesByTournaments = () => {
                     <SectionHeaderCards icon={<CalendarIcon />} title={league.title} />
                     <div className={styles.grid}>
                         {league.matches.map((match) => (
-                            <MatchCardByTournaments key={match.id} {...match} />
+                            <MatchCardByTournaments key={match.id} {...match} onClick={() => handleClick(match.id)} />
                         ))}
                     </div>
                 </div>

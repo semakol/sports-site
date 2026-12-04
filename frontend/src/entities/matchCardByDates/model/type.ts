@@ -6,4 +6,5 @@ export interface MatchCardByDatesProps {
     team1: string;
     team2: string;
     location: string;
+    onClick?: () => void;
 }

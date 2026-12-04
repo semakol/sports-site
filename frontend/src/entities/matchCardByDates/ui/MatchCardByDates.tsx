@@ -4,9 +4,9 @@ import type { MatchCardByDatesProps } from '../model/type';
 
 import LocationIcon from "@shared/assets/icons/location.svg?react"
 
-const MatchCardByDates: FC<MatchCardByDatesProps> = ({time, league, group, tour, team1, team2, location}) => {
+const MatchCardByDates: FC<MatchCardByDatesProps> = ({time, league, group, tour, team1, team2, location, onClick}) => {
   return (
-    <div className={styles.matchCardByDates}>
+    <div className={styles.matchCardByDates} onClick={onClick}>
         <div className={styles.leftColumn}>
             <span className={styles.time}>{time}</span>
             <div className={styles.matchData}>

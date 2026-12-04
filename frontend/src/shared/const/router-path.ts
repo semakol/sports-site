@@ -7,6 +7,13 @@ export const MATCHES_ROUTE = {
         BY_TOURNAMENTS: "by-tournaments"
     }
 }
+export const MATCH_ROUTE = {
+    path: "/match",
+    children: {
+        EVENT: "event",
+        PROTOCOL: "protocol"
+    }
+}
 export const TEAMS_ROUTE = "/teams";
 export const TEAM_ROUTE = {
     path: "/team",

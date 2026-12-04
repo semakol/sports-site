@@ -4,6 +4,7 @@ import {
     MAIN_ROUTE,
     TOURNAMENTS_ROUTE,
     MATCHES_ROUTE,
+    MATCH_ROUTE,
     TEAMS_ROUTE,
     TEAM_ROUTE,
     PLAYERS_ROUTE
@@ -14,7 +15,7 @@ import SportsIcon from "@shared/assets/icons/sports_soccer.svg?react";
 
 const Header = () => {
     const { pathname } = useLocation();
-    const isMatchesActive = pathname.startsWith(MATCHES_ROUTE.path);
+    const isMatchesActive = pathname.startsWith(MATCHES_ROUTE.path) || pathname.startsWith(MATCH_ROUTE.path);
     const isTeamsActive = pathname.startsWith(TEAMS_ROUTE) || pathname.startsWith(TEAM_ROUTE.path);
 
     return (
